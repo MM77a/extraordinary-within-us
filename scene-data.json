@@ -1,0 +1,86 @@
+[
+  {
+    "key": "bench",
+    "a": 13.966666666666667,
+    "b": 14.633333333333333,
+    "start": 12.6,
+    "end": 15.5,
+    "from_": "Cinema",
+    "to": "Berkeley",
+    "title": "The bench: returning to reality",
+    "theme": "Courage & conviction",
+    "text": "The two seated figures face the same direction as the movie returns to the campus bench. The profile, bench and outdoor setting carry the connection; the visual transition brings the cinematic moment back into student life."
+  },
+  {
+    "key": "listen",
+    "a": 26.433333333333334,
+    "b": 27.433333333333334,
+    "start": 25.1,
+    "end": 29.1,
+    "from_": "Cinema",
+    "to": "Berkeley",
+    "title": "The thinking gesture",
+    "theme": "Curiosity",
+    "text": "The hand near the mouth, glasses and head tilt provide a close visual correspondence as a cinematic close-up becomes the student again. The shared gesture suggests concentrated thought."
+  },
+  {
+    "key": "math",
+    "a": 43.96666666666667,
+    "b": 44.7,
+    "start": 42.5,
+    "end": 46.1,
+    "from_": "Berkeley",
+    "to": "Cinema",
+    "title": "Writing at the chalkboard",
+    "theme": "Curiosity & persistence",
+    "text": "A student writing at a board becomes a cinematic figure performing the same action. Their raised writing hands and side-facing silhouettes provide the visual anchor, while the classroom and corridor remain distinct settings."
+  },
+  {
+    "key": "ping",
+    "a": 63.96666666666667,
+    "b": 64.96666666666667,
+    "start": 62.9,
+    "end": 65.4,
+    "from_": "Cinema",
+    "to": "Berkeley",
+    "title": "The red paddle",
+    "theme": "Perseverance & focus",
+    "text": "The return to campus preserves the table-tennis activity and the red paddle as a recognizable visual cue. The excerpt shows how the two settings are connected through the action rather than identical composition."
+  },
+  {
+    "key": "team",
+    "a": 78.43333333333334,
+    "b": 79.63333333333334,
+    "start": 77.1,
+    "end": 81.0,
+    "from_": "Cinema",
+    "to": "Berkeley",
+    "title": "The discussion table",
+    "theme": "Ideas & collaboration",
+    "text": "The film returns from a dark cinematic discussion to a campus group around a table. The seated central figure and surrounding participants organize both shots; the correspondence is thematic and compositional rather than a precise one-person pose match."
+  },
+  {
+    "key": "confidence",
+    "a": 95.43333333333334,
+    "b": 96.53333333333333,
+    "start": 94.2,
+    "end": 97.7,
+    "from_": "Cinema",
+    "to": "Berkeley",
+    "title": "Taking the floor",
+    "theme": "Confidence",
+    "text": "A standing courtroom speaker gives way to a student standing in front of a whiteboard with papers in hand. The full-body framing and public-speaking situation support the connection even though the backgrounds and clothing differ."
+  },
+  {
+    "key": "dream",
+    "a": 129.46666666666667,
+    "b": 130.66666666666666,
+    "start": 128.3,
+    "end": 132.1,
+    "from_": "Cinema",
+    "to": "Berkeley",
+    "title": "The quiet portrait",
+    "theme": "Reflection & possibility",
+    "text": "A centered cinematic portrait transitions to a centered student portrait on campus steps. The similar framing and restrained expression keep the viewer focused on the person as the setting changes."
+  }
+]
