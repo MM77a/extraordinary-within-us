@@ -76,7 +76,7 @@ film.querySelector('.yt-facade').addEventListener('click', e => {
 // "Watch at 00:xx in the full film" buttons seek the main film.
 document.querySelectorAll('.jump').forEach(b => b.addEventListener('click', () => {
   const t = Number(b.dataset.time);
-  document.querySelector('#film').scrollIntoView({ behavior: 'smooth' });
+  film.scrollIntoView({ behavior: 'smooth', block: 'center' });
   if (filmReady) filmReady.then(p => { p.seekTo(t, true); p.playVideo(); });
   else loadFilm(t);
 }));
