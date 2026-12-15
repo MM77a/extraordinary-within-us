@@ -1,25 +1,84 @@
-# The Extraordinary Within Us — project website (working edition)
+# The Extraordinary Within Us
 
-Open `index.html` after extracting the complete ZIP. For best playback/seek behavior run `python -m http.server 8000` from this folder and open `http://localhost:8000`. No JavaScript dependencies, build step, or backend are needed. The video is the supplied final 1080p edit (roughly 95 MiB) and should stay with the relative asset path. The short scrubber excerpt is derived from the final edit. For GitHub Pages, upload the extracted files to a new approved website repository, then configure Pages to deploy from the root of the main branch. The large video is close to GitHub's file-size limit; if upload is difficult, replace it with a web-compressed MP4 at the same path or use a permitted external video host.
+**Reimagining Berkeley student life through cinema.**
+*Who we could become × who we already are.*
 
-## Before final submission
-- Confirm course staff can access the website, video, and linked private resources. The site itself is not deployed yet.
-- Obtain team approval for wording, team contribution details, copyright/permissions and individual movie/shot/music credits. Current scene captions use observed final-film timestamps and interpretive themes, not verified shot-specific production intentions.
-- Retriever methodology, index counts, and reported experiments are now documented from the public repository README, CLAUDE.md, and retrieval.toml. Verify live demo access (may require credentials), screenshots, and any updated evaluation results. Reported metrics were not rerun independently.
-- Provide actual raw/processed pairs from the shared Drive archive if possible. The two early GIFs are now locally embedded as compressed MP4s. All three archive videos are shown without assigning an unverified version. The complete source archive remains a reference link.
-- Review Morphing source/license and run the documented tests; replace target metrics with verified achieved results where available. Current implementation claims are based on the README; the December 12 improvement guide is a historical specification, not proof every milestone passed.
-- Add representative real AI agent prompts/responses and team contributions if available; the guide is documented evidence, not a complete prompt transcript. Confirm approval before making internal repository details public.
-- Check mobile and desktop video playback after deployment.
+A UC Berkeley CS180 (Introduction to Computer Vision and Computational Photography) final project, Fall 2026.
 
-## V2 changes
-Added Retriever implementation, four constraint levels, December 8 index counts, measured ranking and filtering tradeoffs, and public source links. No repository files or access permissions were modified.
+**Made by** Anzhe Lyu · Jingqi Mao · Shu Cao · Zhenyan Zhu
 
-## V3 changes
-Seven transition-adjacent pairs and seven inline video excerpts replace the earlier loose scene illustrations. Three archived clips are locally embedded, and two tool cards show real final-film footage (not claimed to be raw retrieval output or standalone CLI benchmark). All media assets have local relative URLs. External links are retained for live tools, repositories, references and the full production archive.
+▶ **Watch the film (2:34):** on the project website, or [on YouTube](https://youtu.be/Msa-qtKqZqw)
 
-## V4 changes
-Added an inline real Retriever walkthrough cropped from the supplied three-page December 14 PDF: query, controls, ranked results and export. Added earlier mask/gallery screenshots as qualitative iteration evidence. MovieNet is labeled as contextual reference only, not a verified training or retrieval dataset. The PDF screenshot does not contain playable source video. No external media fetches are required for these illustrations.
+---
 
+## About the project
 
-## V5 changes
-Rebuilt Creative Evolution as three stage cards with parallel artistic and technical lanes, explicit narrative structures, limitations, pivots, and final outcomes. Grounded in the team-confirmed outline, five-slide presentation, and documented development logs. Preserved all V4 media, technical sections, and archive caveats.
+Cinema is a shared visual language. A familiar gesture, a determined expression or an ordinary place can evoke something much larger than itself. Our short film brings cinematic characters into conversation with the everyday lives of Berkeley students. Through match cuts and subject-aware transitions, we suggest that the qualities people celebrate on screen, such as conviction, curiosity, perseverance and confidence, already exist in ordinary students.
+
+The film cuts from student to film character and back to student. Each round trip highlights a human quality the two share, and the return to Berkeley is the point: cinema works as a mirror of student life, not as a way to escape it.
+
+The creative question behind it all: **how can computer vision turn visual similarity into meaningful connection?**
+
+## How it evolved
+
+| Version | Artistic direction | Technical approach |
+|---|---|---|
+| **V1 · Narrative matching** | A linear student story with matching film plots | Manual scene search |
+| **V2 · Visual transformation** | A student becomes many cinematic characters | Automated frame retrieval and full-frame morphing |
+| **V3 · The extraordinary within us** | Student → film character → student, organized around shared qualities | Controllable retrieval and subject-aware transitions |
+
+At each stage, making the film exposed a technical problem, and solving that problem changed what the film should say.
+
+## The two tools
+
+**I. Controllable Movie Frame Retriever** (web app)
+Finds movie shots that match a chosen student moment. The filmmaker clicks a subject, picks a SAM mask, adjusts how strict the match should be and how much semantics and face orientation count, then compares the ranked candidates with their aligned contours overlaid. The selected shot can be exported as a production bundle containing the source clip, the query and the masks. The tool extends computational match-cut retrieval with adjustable constraints, subject filtering and face-orientation reranking.
+
+**II. Match-cut and video morphing pipeline** (code-based)
+Turns a matched pair of clips into a finished transition. An earlier *alignment-and-release* editor aligns anchors across a hard cut. A later *subject-aware morphing* system adds subject masks, dense landmark correspondences (MediaPipe, InsightFace), thin-plate-spline warping and separate timing for head, body and background.
+
+Workflow: **original footage → retrieve and select a match → align, morph and render → edit into the final film.**
+
+## Website
+
+The site walks through the concept, the creative evolution, a breakdown of seven transitions from the film, both tools, experiments and failure analysis, how we directed AI coding agents, reflections, and related work.
+
+It is a static site with no build step and no dependencies.
+
+```
+index.html        page content
+styles.css        styles
+script.js         tabs, hero film player, jump-to-time buttons, mobile menu
+assets/           images, video excerpts and the full film (assets/film.mp4)
+scene-data.json   timing and notes for the seven featured transitions (reference data; the page does not load it)
+```
+
+To view it locally:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000
+```
+
+Serve it over HTTP rather than opening `index.html` as a file, so the videos can seek properly.
+
+**About the film file.** `assets/film.mp4` is just under GitHub's 100 MB per-file limit. If you replace it, keep it an H.264 MP4 under 100 MB, for example:
+
+```bash
+ffmpeg -i original.mp4 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 128k -movflags +faststart assets/film.mp4
+```
+
+## Related work
+
+- Beier & Neely, *Feature-Based Image Metamorphosis*, SIGGRAPH 1992 — [doi:10.1145/133994.134003](https://doi.org/10.1145/133994.134003)
+- Bookstein, *Principal Warps: Thin-Plate Splines and the Decomposition of Deformations*, 1989 — [dblp](https://dblp.uni-trier.de/rec/journals/pami/Bookstein89.html)
+- Kirillov et al., *Segment Anything*, 2023 — [arXiv:2304.02643](https://arxiv.org/abs/2304.02643)
+- Chen et al., *Match Cutting*, WACV 2023 — [arXiv:2210.05766](https://arxiv.org/abs/2210.05766)
+
+We do not claim to have invented image morphing, segmentation or match cuts. Our contribution is the artistic concept, the integration of retrieval with subject-aware transitions, and the engineering choices made for this film.
+
+## Data and rights
+
+The project uses self-captured Berkeley footage, selected movie excerpts, intermediate experiments and processed sequences. Film excerpts are used for non-commercial, educational purposes in a course project, and all rights remain with their respective rights holders.
+
+The Retriever also uses the gated [CineDance-1M dataset](https://huggingface.co/datasets/CineDance/CineDance_01) (CC-BY-NC-SA), supplemented by 21 hand-picked clips. The dataset is not redistributed in this repository.
