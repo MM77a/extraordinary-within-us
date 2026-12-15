@@ -204,8 +204,10 @@ details.more img{display:block;width:100%;height:auto;border-radius:6px;backgrou
 .morph-stage li{margin-bottom:var(--s2)}
 
 /* ============ 06 Experiments ============ */
-.upstream-block{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--s6);align-items:center}
-.upstream-copy ul{padding-left:18px;margin:0}
+.upstream-block{display:grid;gap:var(--s5)}
+.upstream-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3) var(--s7);align-items:end}
+.upstream-copy p{margin:0}
+.upstream-copy ul{padding-left:18px;margin:0 0 -8px}
 .upstream-copy li{margin-bottom:var(--s2);font-size:.93rem}
 .upstream-copy strong,.retrieval-results strong{color:#7b5933}
 .upstream-block video{aspect-ratio:auto;border:1px solid var(--paper-line)}
@@ -284,7 +286,7 @@ footer i{color:var(--gold)}
   .hero{min-height:640px;padding:var(--s8) 5%}
   .hero-bottom{left:5%;right:5%}
   .section{padding:var(--s8) 5%}
-  .vision-grid,.split,.upstream-block,.tradeoff,.step,.process,.loop{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .vision-grid,.split,.upstream-copy,.tradeoff,.step,.process,.loop{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
   .process p{grid-column:auto}
   .steps{grid-template-columns:1fr 1fr}
   .archive-grid{grid-template-columns:minmax(0,1fr)}
