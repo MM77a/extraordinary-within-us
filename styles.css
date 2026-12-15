@@ -42,7 +42,7 @@ nav a:hover,nav a.active{color:var(--gold)}
 
 /* ============ Hero ============ */
 .hero{min-height:min(780px,calc(100svh - 62px));position:relative;display:flex;flex-direction:column;justify-content:center;padding:var(--s9) max(6.5%,calc((100vw - var(--wrap))/2));
-  background:linear-gradient(90deg,#0a0b09f2 0%,#0a0b09b0 38%,#0a0b0930 72%),linear-gradient(0deg,#10120f 0%,transparent 48%),url('assets/hero.jpg') center 43%/cover no-repeat}
+  background:linear-gradient(90deg,#0a0b09f2 0%,#0a0b09b0 38%,#0a0b0930 72%),linear-gradient(0deg,#10120f 0%,transparent 48%),url('assets/hero.jpg') center 28%/cover no-repeat}
 .hero-content{max-width:900px}
 .hero h1{font-size:clamp(3.6rem,8vw,6rem);text-shadow:0 2px 25px #0005}
 .subtitle{font-size:clamp(1.1rem,2.1vw,1.5rem);margin:var(--s5) 0 var(--s2);color:#eae4d8}
@@ -250,7 +250,7 @@ blockquote{font:italic clamp(1.6rem,3.4vw,2.6rem)/1.3 var(--serif);color:var(--g
 .provenance{max-width:80ch;color:var(--text2);font-size:.95rem}
 
 /* ============ 10 Team / footer ============ */
-.team{text-align:center;background:linear-gradient(#10120ee0,#10120efa),url('assets/return.jpg') center/cover}
+.team{text-align:center;background:linear-gradient(#10120ef2,#10120eb8 45%,#10120ea8),url('assets/return.jpg') center 72%/cover}
 .team-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin:var(--s6) auto;max-width:950px}
 .team-grid li{border-top:1px solid #837759;padding:var(--s5) 6px;font:1.4rem var(--serif)}
 .team p{color:var(--muted);font-size:.9rem}
