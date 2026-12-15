@@ -440,44 +440,6 @@
   </div>
 
   <div class="subhead">
-    <h3>Shape similarity alone was not enough.</h3>
-    <p>Our development log records several measured changes. The numbers below come from those logged experiments.</p>
-  </div>
-  <div class="retrieval-results">
-    <article>
-      <h4>Remove incidental background objects</h4>
-      <p>In 20 full-library queries, the mean number of salient subjects in the top 10 rose from 4.0 (soft mode) and 4.5 (hard mode at the time) to 10 after filtering.</p>
-      <div class="metric-bar"><span>Soft · before</span><i style="--value:40%"></i><b>4.0</b></div>
-      <div class="metric-bar"><span>Hard · before</span><i style="--value:45%"></i><b>4.5</b></div>
-      <div class="metric-bar"><span>After filtering</span><i style="--value:100%"></i><b>10.0</b></div>
-    </article>
-    <article>
-      <h4>Make face direction agree</h4>
-      <p>We noticed that matching silhouettes could still face in opposite directions. Across 24 face queries in exact mode, the average number of top-20 results facing the same way rose from 10.3 (shape only) to 19.4 (face and structure weights both at 0.6), while mean IoU fell only slightly, from 0.775 to 0.738.</p>
-      <div class="metric-bar"><span>Shape only</span><i style="--value:51.5%"></i><b>10.3</b></div>
-      <div class="metric-bar"><span>Both weights 0.6</span><i style="--value:97%"></i><b>19.4</b></div>
-      <p class="fine">Because the same detector was used for reranking and for evaluation, this result may be optimistic. The released defaults keep the face weight at 0.6 and turn the structure term off.</p>
-    </article>
-  </div>
-
-  <div class="tradeoff">
-    <div>
-      <h3>The geometry–flexibility tradeoff</h3>
-      <p>A single synthetic query, run on December 1 against the full library at the time with the English filter on; each mode returned 60 distinct clips.</p>
-      <p class="fine">Higher overlap is not always preferable if it requires a large transformation: these single-query results illustrate a tradeoff rather than a quality ranking. The repository also includes a blind human-evaluation tool (P@K, Hit@K) for future evaluation.</p>
-    </div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Mode</th><th>Median IoU</th><th>Median transform cost</th><th>Server ranking time</th></tr></thead>
-      <tbody>
-        <tr><td>Soft</td><td>0.905</td><td>1.27</td><td>~2.5 s</td></tr>
-        <tr><td>Medium</td><td>0.887</td><td>0.41</td><td>~4.3 s</td></tr>
-        <tr><td>Hard</td><td>0.837</td><td>0.21</td><td>~6.0 s</td></tr>
-        <tr><td>Exact</td><td>0.657</td><td>0</td><td>~2.0 s</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <div class="subhead">
     <h3>Turning a matched subject into a convincing transition.</h3>
   </div>
   <div class="table-wrap"><table class="failures">
@@ -491,18 +453,6 @@
       <tr><td>Generative transitions hard to control</td><td>Wan2.1 endpoint generation and SDEdit did not remove these artifacts.</td><td>Return to explicit geometry, timing and compositing.</td></tr>
     </tbody>
   </table></div>
-
-  <div class="split evaluation">
-    <div>
-      <h3>60 frames. A concrete target.</h3>
-      <p>We first reproduced the reference transition frames exactly in their original environment, then defined regression tests for the modular implementation covering geometry, mask overlap, continuity and PSNR. The values on the right are the acceptance thresholds of those tests.</p>
-    </div>
-    <div class="metrics">
-      <div><strong>40 dB</strong><span>Minimum per-frame PSNR target</span></div>
-      <div><strong>0.93</strong><span>Mask IoU target</span></div>
-      <div><strong>14.77 s</strong><span>Reference clip length</span></div>
-    </div>
-  </div>
 </section>
 
 <!-- 07 AI -->
