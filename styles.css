@@ -42,7 +42,7 @@ nav a:hover,nav a.active{color:var(--gold)}
 
 /* ============ Hero ============ */
 .hero{min-height:min(780px,calc(100svh - 62px));position:relative;display:flex;flex-direction:column;justify-content:center;padding:var(--s9) max(6.5%,calc((100vw - var(--wrap))/2));
-  background:linear-gradient(90deg,#0a0b09d9 0%,#0a0b09a0 38%,#0a0b0926 72%),linear-gradient(0deg,#10120f 0%,transparent 48%),url('assets/hero.jpg') right 30%/cover no-repeat #0a0b09}
+  background:linear-gradient(90deg,#0a0b09b3 0%,#0a0b0966 32%,#0a0b0900 58%),linear-gradient(0deg,#10120f 0%,transparent 48%),url('assets/hero.jpg') center 30%/cover no-repeat #0a0b09}
 .hero-content{max-width:900px}
 .hero h1{font-size:clamp(3.6rem,8vw,6rem);text-shadow:0 2px 25px #0005}
 .subtitle{font-size:clamp(1.1rem,2.1vw,1.5rem);margin:var(--s5) 0 var(--s2);color:#eae4d8}
@@ -268,7 +268,6 @@ footer i{color:var(--gold)}
   .scene-list .t{font-size:.95rem}
 }
 @media(max-width:900px){
-  .hero{background-position:0 0,0 0,74% 28%}
   .evolution-legend,.evolution-stage{grid-template-columns:minmax(120px,.72fr) minmax(0,1.5fr) minmax(0,1.5fr)}
   .evolution-legend>span,.stage-title,.evolution-lane{padding-left:var(--s4);padding-right:var(--s4)}
 }
