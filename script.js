@@ -41,44 +41,27 @@ function initTabs(root) {
 }
 document.querySelectorAll('[data-tabs]').forEach(initTabs);
 
-// Main film: a YouTube embed that loads only when someone asks to play it.
-// The poster link opens YouTube directly if this script never runs.
+// Main film: the self-hosted video in the hero. The gold button is a larger
+// play target; it hides once the film starts and native controls take over.
 const film = document.querySelector('#main-film');
-let filmReady = null;
-// The first call creates the player already playing from `start` seconds;
-// later calls get the existing player.
-function loadFilm(start = 0) {
-  if (filmReady) return filmReady;
-  filmReady = new Promise(resolve => {
-    const mount = () => {
-      const slot = document.createElement('div');
-      film.replaceChildren(slot);
-      const player = new YT.Player(slot, {
-        host: 'https://www.youtube-nocookie.com',
-        videoId: film.dataset.videoId,
-        playerVars: { rel: 0, playsinline: 1, autoplay: 1, start: Math.floor(start) },
-        events: { onReady: () => resolve(player) },
-      });
-    };
-    if (window.YT && YT.Player) return mount();
-    window.onYouTubeIframeAPIReady = mount;
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    document.head.append(s);
-  });
-  return filmReady;
-}
-film.querySelector('.yt-facade').addEventListener('click', e => {
-  e.preventDefault();
-  loadFilm();
+const filmVideo = document.querySelector('#film-video');
+const playFilm = () => filmVideo.play().catch(() => {});
+// The HTML keeps native controls in case this script never runs; hide them
+// under the gold button until the film starts.
+filmVideo.controls = false;
+film.querySelector('.film-play').addEventListener('click', playFilm);
+filmVideo.addEventListener('play', () => {
+  film.classList.add('playing');
+  filmVideo.controls = true;
 });
 
 // "Watch at 00:xx in the full film" buttons seek the main film.
 document.querySelectorAll('.jump').forEach(b => b.addEventListener('click', () => {
   const t = Number(b.dataset.time);
   film.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  if (filmReady) filmReady.then(p => { p.seekTo(t, true); p.playVideo(); });
-  else loadFilm(t);
+  const seek = () => { filmVideo.currentTime = t; playFilm(); };
+  if (filmVideo.readyState >= 1) seek();
+  else { filmVideo.addEventListener('loadedmetadata', seek, { once: true }); filmVideo.load(); }
 }));
 
 // Mobile menu.
