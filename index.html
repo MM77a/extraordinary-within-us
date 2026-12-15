@@ -26,46 +26,33 @@
 
 <main id="home">
 
-<section class="hero">
+<section class="hero" id="film">
   <div class="hero-content">
     <h1>The Extraordinary <em>Within Us.</em></h1>
     <p class="subtitle">Reimagining Berkeley student life through cinema.</p>
     <p class="intro">Who we could become × who we already are.</p>
+    <p class="lede">Our final film moves between student life and cinematic worlds, finding recognizable human qualities in both.</p>
     <div class="actions">
-      <a class="btn primary" href="#film"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch the film</a>
+      <a class="btn primary" href="#breakdown">Behind the film</a>
       <a class="btn ghost" href="#technology">Explore the technology</a>
     </div>
-  </div>
-  <figure class="hero-still">
-    <img src="assets/hero.jpg" width="1500" height="1000" fetchpriority="high" alt="A student sits alone on a campus bench at dusk next to a backpack: the film's opening shot."/>
-    <figcaption><span>Opening shot</span><span>00:01</span></figcaption>
-  </figure>
-  <div class="hero-bottom"><span>UC BERKELEY · CS180 · FALL 2026</span><span>BERKELEY × WORLD CINEMA</span></div>
-</section>
-
-<!-- 01 FILM -->
-<section class="section film" id="film">
-  <div class="section-head">
-    <p class="section-label">01 / The film</p>
-    <h2>Ordinary lives.<br/><em>Extraordinary connections.</em></h2>
-    <p>Our final artwork moves between student life and cinematic worlds, finding recognizable human qualities in both. Watch the film before exploring how we made it.</p>
   </div>
   <div class="screen">
     <div class="yt" id="main-film" data-video-id="Msa-qtKqZqw">
       <a class="yt-facade" href="https://youtu.be/Msa-qtKqZqw" aria-label="Play the film">
-        <img src="assets/poster.jpg" alt=""/>
+        <img src="assets/poster.jpg" width="1600" height="900" fetchpriority="high" alt=""/>
         <span class="yt-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Play the film<span class="yt-len">2:34</span></span>
       </a>
     </div>
-    <div class="screen-label"><span>THE EXTRAORDINARY WITHIN US</span><span>02:34 · FINAL FILM</span></div>
+    <div class="screen-label"><span>Anzhe Lyu · Jingqi Mao · Shu Cao · Zhenyan Zhu</span><span>02:34 · Final film</span></div>
   </div>
-  <p class="credits">Anzhe Lyu <b>·</b> Jingqi Mao <b>·</b> Shu Cao <b>·</b> Zhenyan Zhu</p>
+  <div class="hero-bottom"><span>UC BERKELEY · CS180 · FALL 2026</span><span>BERKELEY × WORLD CINEMA</span></div>
 </section>
 
-<!-- 02 VISION -->
+<!-- 01 VISION -->
 <section class="section paper" id="vision">
   <div class="section-head">
-    <p class="section-label">02 / Concept &amp; motivation</p>
+    <p class="section-label">01 / Concept &amp; motivation</p>
     <h2>Who we could become.<br/><em>Who we already are.</em></h2>
   </div>
   <div class="vision-grid">
@@ -82,10 +69,10 @@
   </div>
 </section>
 
-<!-- 03 JOURNEY -->
+<!-- 02 JOURNEY -->
 <section class="section" id="journey">
   <div class="section-head">
-    <p class="section-label">03 / Creative evolution</p>
+    <p class="section-label">02 / Creative evolution</p>
     <h2>From visual similarity<br/><em>to meaningful connection.</em></h2>
     <p>Our artwork and our technology evolved together. Each artistic direction exposed a new technical problem; each experiment then helped us reconsider what the film should say.</p>
   </div>
@@ -158,10 +145,10 @@
   </div>
 </section>
 
-<!-- 04 BREAKDOWN -->
+<!-- 03 BREAKDOWN -->
 <section class="section paper" id="breakdown">
   <div class="section-head">
-    <p class="section-label">04 / Artistic design &amp; film breakdown</p>
+    <p class="section-label">03 / Artistic design &amp; film breakdown</p>
     <h2>The language<br/><em>of the match.</em></h2>
     <p>Seven transitions from the finished film, in order of appearance. Pick one to play the transition and compare the frames just before and after the change. Close visual matches are labeled separately from broader thematic or compositional parallels.</p>
   </div>
@@ -295,10 +282,10 @@
   </div>
 </section>
 
-<!-- 05 TECHNOLOGY -->
+<!-- 04 TECHNOLOGY -->
 <section class="section" id="technology">
   <div class="section-head">
-    <p class="section-label">05 / Technical methodology</p>
+    <p class="section-label">04 / Technical methodology</p>
     <h2>Two tools.<br/><em>One creative workflow.</em></h2>
     <p>Finding the right connection and making it feel natural are two different computer vision problems.</p>
   </div>
@@ -421,10 +408,10 @@
   </div>
 </section>
 
-<!-- 06 EXPERIMENTS -->
+<!-- 05 EXPERIMENTS -->
 <section class="section paper" id="experiments">
   <div class="section-head">
-    <p class="section-label">06 / Experiments &amp; failure analysis</p>
+    <p class="section-label">05 / Experiments &amp; failure analysis</p>
     <h2>Failure was<br/><em>part of the method.</em></h2>
     <p>The problems we ran into, recorded in our December 12 implementation guide, explain why we moved away from warping whole images and toward a dedicated person-transition pipeline.</p>
   </div>
@@ -459,10 +446,10 @@
   </table></div>
 </section>
 
-<!-- 07 AI -->
+<!-- 06 AI -->
 <section class="section" id="ai">
   <div class="section-head">
-    <p class="section-label">07 / AI-assisted, human-directed</p>
+    <p class="section-label">06 / AI-assisted, human-directed</p>
     <h2>AI helped us build.<br/><em>Judgment shaped the work.</em></h2>
     <p>AI coding agents helped us implement our tools, but the direction came from us. The morphing pipeline was driven by an implementation guide we wrote for Claude Code: it records what failed, how a successful reference should behave, and which tests should constrain each step. The retriever’s development log records the product constraints we set, our experiments, feedback on face orientation, and the decision to default to exact matching.</p>
   </div>
@@ -474,10 +461,10 @@
   <blockquote>Creative control is not the absence of automation. It is the ability to decide what the automation should accomplish.</blockquote>
 </section>
 
-<!-- 08 REFLECTION -->
+<!-- 07 REFLECTION -->
 <section class="section paper" id="reflection">
   <div class="section-head">
-    <p class="section-label">08 / Insights &amp; reflection</p>
+    <p class="section-label">07 / Insights &amp; reflection</p>
     <h2>Similarity is a beginning.<br/><em>Meaning is the destination.</em></h2>
   </div>
   <ol class="insights">
@@ -491,10 +478,10 @@
   </div>
 </section>
 
-<!-- 09 RELATED -->
+<!-- 08 RELATED -->
 <section class="section" id="related">
   <div class="section-head">
-    <p class="section-label">09 / Related work &amp; data</p>
+    <p class="section-label">08 / Related work &amp; data</p>
     <h2>Built on a<br/><em>shared visual language.</em></h2>
     <p>Our contribution is the artistic concept, the integration of retrieval and subject-aware transitions, and the engineering choices made for the film. We do not claim to invent image morphing, segmentation, or match cuts.</p>
   </div>
@@ -509,9 +496,9 @@
   <p class="provenance">The project uses self-captured Berkeley footage, selected movie excerpts, intermediate experiments and processed sequences. Film excerpts are used for non-commercial, educational purposes in a course project; all rights remain with their respective rights holders. The retriever additionally uses the gated CineDance-1M dataset (CC-BY-NC-SA), supplemented by 21 hand-picked clips (December 8 index). The dataset itself is not redistributed in our public repository. See the <a href="https://huggingface.co/datasets/CineDance/CineDance_01">dataset page</a>.</p>
 </section>
 
-<!-- 10 TEAM -->
+<!-- 09 TEAM -->
 <section class="section team" id="team">
-  <p class="section-label">10 / The team</p>
+  <p class="section-label">09 / The team</p>
   <h2>Made at <em>Berkeley.</em></h2>
   <ul class="team-grid"><li>Anzhe Lyu</li><li>Jingqi Mao</li><li>Shu Cao</li><li>Zhenyan Zhu</li></ul>
   <p>UC Berkeley · CS180 / Introduction to Computer Vision and Computational Photography · Fall 2026</p>
