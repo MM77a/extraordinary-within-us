@@ -44,9 +44,9 @@ nav a:hover,nav a.active{color:var(--gold)}
 .hero{min-height:min(780px,calc(100svh - 62px));position:relative;display:flex;flex-direction:column;justify-content:center;padding:var(--s9) max(6.5%,calc((100vw - var(--wrap))/2));
   background:linear-gradient(90deg,#0a0b09b3 0%,#0a0b0966 32%,#0a0b0900 58%),linear-gradient(0deg,#10120f 0%,transparent 22%),url('assets/hero.jpg') right bottom/auto 100% no-repeat #0a0b09}
 @media(min-width:1600px){.hero{background-image:linear-gradient(90deg,#0a0b09b3 0%,#0a0b0966 32%,#0a0b0900 58%),linear-gradient(0deg,#10120f 0%,transparent 22%),url('assets/hero-wide.jpg')}}
-@media(min-width:1800px){.hero{background-image:linear-gradient(90deg,#0a0b09b3 0%,#0a0b0966 32%,#0a0b0900 58%),linear-gradient(0deg,#10120f 0%,transparent 22%),url('assets/hero-full.jpg')}}
+@media(min-width:1900px){.hero{background-image:linear-gradient(90deg,#0a0b09b3 0%,#0a0b0966 32%,#0a0b0900 58%),linear-gradient(0deg,#10120f 0%,transparent 22%),url('assets/hero-full.jpg')}}
 .hero-content{max-width:900px}
-.hero h1{font-size:clamp(3.6rem,8vw,6rem);text-shadow:0 2px 25px #0005}
+.hero h1{font-size:clamp(3.6rem,8vw,5.2rem);text-shadow:0 2px 25px #0005}
 .subtitle{font-size:clamp(1.1rem,2.1vw,1.5rem);margin:var(--s5) 0 var(--s2);color:#eae4d8}
 .intro{color:#d1c5ae;font:italic 1.3rem var(--serif)}
 .actions{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);margin-top:var(--s6)}
