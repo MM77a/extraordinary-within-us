@@ -35,13 +35,15 @@
     <p class="byline"><span>Made by</span>Anzhe Lyu · Jingqi Mao · Shu Cao · Zhenyan Zhu</p>
   </div>
   <div class="screen">
-    <div class="yt" id="main-film" data-video-id="Msa-qtKqZqw">
-      <a class="yt-facade" href="https://youtu.be/Msa-qtKqZqw" aria-label="Play the film">
-        <img src="assets/poster.jpg" width="1600" height="900" fetchpriority="high" alt=""/>
-        <span class="yt-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Play the film<span class="yt-len">2:34</span></span>
-      </a>
+    <div class="film" id="main-film">
+      <video id="film-video" controls playsinline preload="metadata" poster="assets/poster.jpg" width="1600" height="900" aria-label="The Extraordinary Within Us — final film">
+        <source src="assets/film.mp4" type="video/mp4"/>
+        Your browser cannot play this video. <a href="https://youtu.be/Msa-qtKqZqw">Watch it on YouTube</a>.
+      </video>
+      <button class="film-play" type="button" aria-label="Play the film"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Play the film<span class="film-len">2:34</span></button>
     </div>
     <div class="screen-label"><span>THE EXTRAORDINARY WITHIN US</span><span>02:34 · Final film</span></div>
+    <p class="film-alt">Video not loading? <a href="https://youtu.be/Msa-qtKqZqw" target="_blank" rel="noopener">Watch the film on YouTube ↗</a></p>
   </div>
   <div class="hero-bottom"><span>UC BERKELEY · CS180 · FALL 2026</span><span>BERKELEY × WORLD CINEMA</span></div>
 </section>
@@ -325,7 +327,7 @@
       </article>
     </div>
 
-    <details class="more">
+    <details class="more" open>
       <summary>Why a good mask matters</summary>
       <p>Earlier captures show a fragmented subject selection and the gallery of shape-based results it produced. When the selected region includes disconnected fragments, the outlines no longer describe the subject, and the matches suffer.</p>
       <div class="more-grid">
@@ -367,7 +369,7 @@
           <li><strong>Goal:</strong> align wheel hubs and preserve the visual snap of the cut.</li>
           <li><strong>What it taught us:</strong> a strong match cut could be achieved, but the transition still depended on cutting and revealing rather than continuous subject deformation.</li>
         </ul>
-        <details class="more">
+        <details class="more" open>
           <summary>Diagnostics</summary>
           <figure><img loading="lazy" src="assets/wheel-selected.png" alt="Bicycle wheel and ferris wheel matched-cut diagnostic sheet"/><figcaption>Detected circle anchors, overlay and 50/50 blend.</figcaption></figure>
           <figure><img loading="lazy" src="assets/wheel-release.jpg" alt="Release strip showing frames around the bicycle-to-ferris transition"/><figcaption>Release strip: the cut locks the anchor briefly, then returns to the ferris wheel’s native framing.</figcaption></figure>
@@ -394,7 +396,7 @@
           <li><strong>What changed:</strong> subject masks, denser correspondences, and explicit morph rendering.</li>
           <li><strong>Why it matters:</strong> the transition can preserve identity cues through intermediate frames instead of only hiding the cut.</li>
         </ul>
-        <details class="more">
+        <details class="more" open>
           <summary>Diagnostics</summary>
           <figure><video controls muted loop playsinline preload="none" src="assets/officer-masks-preview.mp4"></video><figcaption>Mask preview: the editable regions.</figcaption></figure>
           <figure><img loading="lazy" src="assets/officer-correspondences.png" alt="Officer morphing correspondence visualization"/><figcaption>Landmark correspondences used for warping.</figcaption></figure>
