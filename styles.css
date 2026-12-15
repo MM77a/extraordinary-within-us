@@ -36,3 +36,11 @@
 .upstream-copy strong{color:#7b5933}
 @media(max-width:900px){.video-grid.three-up{grid-template-columns:1fr}.video-grid.compact-four{grid-template-columns:1fr 1fr}.upstream-block{grid-template-columns:1fr}.diagnostic-grid{grid-template-columns:1fr}}
 @media(max-width:580px){.video-grid.compact-four{grid-template-columns:1fr}.morph-stage{padding:18px}.upstream-copy{padding:18px}}
+/* Keep wide diagnostic images inside the morph column; let an odd last reference card span the row. */
+.morph-evolution{grid-template-columns:minmax(0,1fr)}
+.morph-stage{min-width:0}
+.reference-grid article:last-child:nth-child(odd){grid-column:1/-1}
+.diagnostic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.diagnostic-grid>*{min-width:0}
+.diagnostic-grid video{display:block;width:100%;height:auto;background:#0b0c0a;border-radius:6px;border:1px solid #353831}
+@media(max-width:900px){.diagnostic-grid{grid-template-columns:minmax(0,1fr)}}
