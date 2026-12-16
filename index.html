@@ -44,6 +44,11 @@
     </div>
     <div class="screen-label"><span>THE EXTRAORDINARY WITHIN US</span><span>02:34 · Final film</span></div>
     <p class="film-alt">Video not loading? <a href="https://youtu.be/Msa-qtKqZqw" target="_blank" rel="noopener">Watch the film on YouTube ↗</a></p>
+    <div class="hero-links" role="group" aria-label="Project tools">
+      <a href="https://retriever.anzhelyu.com/" target="_blank" rel="noopener">Try the Retriever ↗</a>
+      <a href="https://github.com/lazitech/cinedance_matchcut_retriever" target="_blank" rel="noopener">Retriever code ↗</a>
+      <a href="https://github.com/Asphr726/auto_matchcut" target="_blank" rel="noopener">Morphing tool code ↗</a>
+    </div>
   </div>
   <div class="hero-bottom"><span>UC BERKELEY · CS180 · FALL 2026</span><span>BERKELEY × WORLD CINEMA</span></div>
 </section>
@@ -297,6 +302,10 @@
         <h3>Finding the right connection.</h3>
         <p>Our Controllable Movie Frame Retriever helps a filmmaker search for movie shots that match a chosen student moment. It does not replace human judgment; it gives the editor a richer, more controllable set of options. Instead of matching the whole frame blindly, the tool lets the creator select a subject, adjust matching strictness, and inspect aligned candidate contours, which made retrieval part of the artistic process rather than a black-box suggestion list.</p>
         <div class="tool-flow"><span>Query frame</span><span>SAM mask</span><span>Shape + semantics</span><span>Ranked candidates</span><span>Clip package</span></div>
+        <div class="tool-links">
+          <p><a href="https://retriever.anzhelyu.com/" target="_blank" rel="noopener">Try it live ↗</a><span class="cred">Username <code>cs180</code> · Password <code>4VD4ETJEPR4mYJGd</code></span></p>
+          <p><a href="https://github.com/lazitech/cinedance_matchcut_retriever" target="_blank" rel="noopener">Source code on GitHub ↗</a></p>
+        </div>
       </div>
     </div>
 
@@ -345,6 +354,9 @@
         <h3>From matched frames to cinematic transitions.</h3>
         <p>The transition pipeline evolved in two stages: an earlier <em>alignment-and-release</em> editor for match cuts, and a later <em>subject-aware morphing</em> system for more continuous transformations. Unlike the Retriever, it is a code-based pipeline rather than a web app, so we show it through its outputs, diagnostics and side-by-side comparisons.</p>
         <div class="tool-flow"><span>Matched clips A + B</span><span>Cut-point selection</span><span>Alignment</span><span>Release / reveal / morph</span><span>Rendered transition</span></div>
+        <div class="tool-links">
+          <p><a href="https://github.com/Asphr726/auto_matchcut" target="_blank" rel="noopener">Source code on GitHub ↗</a><span class="cred">Packaged as the <code>matchcut-morph</code> command-line tool.</span></p>
+        </div>
       </div>
     </div>
 
@@ -412,7 +424,7 @@
   <div class="section-head">
     <p class="section-label">05 / Experiments &amp; failure analysis</p>
     <h2>Failure was<br/><em>part of the method.</em></h2>
-    <p>The problems we ran into, recorded in our December 12 implementation guide, explain why we moved away from warping whole images and toward a dedicated person-transition pipeline.</p>
+    <p>The problems we ran into — and our diagnosis of each — explain why we moved away from warping whole images and toward a dedicated person-transition pipeline.</p>
   </div>
 
   <div class="upstream-block">
@@ -445,25 +457,10 @@
   </table></div>
 </section>
 
-<!-- 06 AI -->
-<section class="section" id="ai">
-  <div class="section-head">
-    <p class="section-label">06 / AI-assisted, human-directed</p>
-    <h2>AI helped us build.<br/><em>Judgment shaped the work.</em></h2>
-    <p>AI coding agents helped us implement our tools, but the direction came from us. The morphing pipeline was driven by an implementation guide we wrote for Claude Code: it records what failed, how a successful reference should behave, and which tests should constrain each step. The retriever’s development log records the product constraints we set, our experiments, feedback on face orientation, and the decision to default to exact matching.</p>
-  </div>
-  <ol class="principles">
-    <li><span class="index">01</span><h3>Diagnose</h3><p>Identify specific visual artifacts rather than asking a model to make the transition generically better.</p></li>
-    <li><span class="index">02</span><h3>Constrain</h3><p>Establish reference frames and fixtures, explicit geometry and timing, and a milestone plan before changing the implementation.</p></li>
-    <li><span class="index">03</span><h3>Verify &amp; iterate</h3><p>Define acceptance checks for reproduction, automated analysis and full rendering; inspect contact sheets for recognizable visual defects.</p></li>
-  </ol>
-  <blockquote>Creative control is not the absence of automation. It is the ability to decide what the automation should accomplish.</blockquote>
-</section>
-
-<!-- 07 REFLECTION -->
+<!-- 06 REFLECTION -->
 <section class="section paper" id="reflection">
   <div class="section-head">
-    <p class="section-label">07 / Insights &amp; reflection</p>
+    <p class="section-label">06 / Insights &amp; reflection</p>
     <h2>Similarity is a beginning.<br/><em>Meaning is the destination.</em></h2>
   </div>
   <ol class="insights">
@@ -477,10 +474,10 @@
   </div>
 </section>
 
-<!-- 08 RELATED -->
+<!-- 07 RELATED -->
 <section class="section" id="related">
   <div class="section-head">
-    <p class="section-label">08 / Related work &amp; data</p>
+    <p class="section-label">07 / Related work &amp; data</p>
     <h2>Built on a<br/><em>shared visual language.</em></h2>
     <p>Our contribution is the artistic concept, the integration of retrieval and subject-aware transitions, and the engineering choices made for the film. We do not claim to invent image morphing, segmentation, or match cuts.</p>
   </div>
@@ -492,12 +489,12 @@
     <article><h3>Computational match cutting</h3><p>Chen et al. study computational match-cut retrieval, including in-place IoU. Our retriever extends that idea with adjustable transformation constraints, selectable semantics, salient-subject filtering and face-orientation reranking, in a filmmaker-directed workflow.</p><a href="https://arxiv.org/abs/2210.05766">Match Cutting, WACV 2023 ↗</a></article>
   </div>
   <h3>Data provenance</h3>
-  <p class="provenance">The project uses self-captured Berkeley footage, selected movie excerpts, intermediate experiments and processed sequences. Film excerpts are used for non-commercial, educational purposes in a course project; all rights remain with their respective rights holders. The retriever additionally uses the gated CineDance-1M dataset (CC-BY-NC-SA), supplemented by 21 hand-picked clips (December 8 index). The dataset itself is not redistributed in our public repository. See the <a href="https://huggingface.co/datasets/CineDance/CineDance_01">dataset page</a>.</p>
+  <p class="provenance">The project uses self-captured Berkeley footage, selected movie excerpts, intermediate experiments and processed sequences. Film excerpts are used for non-commercial, educational purposes in a course project; all rights remain with their respective rights holders. The retriever additionally uses the gated CineDance-1M dataset (CC-BY-NC-SA), supplemented by 21 hand-picked clips (December 8 index). The dataset itself is not redistributed in <a href="https://github.com/lazitech/cinedance_matchcut_retriever" target="_blank" rel="noopener">our public repository</a>. See the <a href="https://huggingface.co/datasets/CineDance/CineDance_01">dataset page</a>.</p>
 </section>
 
-<!-- 09 TEAM -->
+<!-- 08 TEAM -->
 <section class="section team" id="team">
-  <p class="section-label">09 / The team</p>
+  <p class="section-label">08 / The team</p>
   <h2>Made at <em>Berkeley.</em></h2>
   <ul class="team-grid"><li>Anzhe Lyu</li><li>Jingqi Mao</li><li>Shu Cao</li><li>Zhenyan Zhu</li></ul>
   <p>UC Berkeley · CS180 / Introduction to Computer Vision and Computational Photography · Fall 2026</p>
