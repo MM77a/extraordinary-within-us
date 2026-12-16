@@ -39,9 +39,16 @@ Turns a matched pair of clips into a finished transition. An earlier *alignment-
 
 Workflow: **original footage → retrieve and select a match → align, morph and render → edit into the final film.**
 
+## Links
+
+- **Live film page:** the project website (unchanged).
+- **Retriever code:** [lazitech/cinedance_matchcut_retriever](https://github.com/lazitech/cinedance_matchcut_retriever)
+- **Retriever demo:** [retriever.anzhelyu.com](https://retriever.anzhelyu.com/) (login details are on the project page)
+- **Morphing tool code:** [Asphr726/auto_matchcut](https://github.com/Asphr726/auto_matchcut)
+
 ## Website
 
-The site walks through the concept, the creative evolution, a breakdown of seven transitions from the film, both tools, experiments and failure analysis, how we directed AI coding agents, reflections, and related work.
+The site walks through the concept, the creative evolution, a breakdown of seven transitions from the film, both tools, experiments and failure analysis, reflections, and related work and data.
 
 It is a static site with no build step and no dependencies.
 
